@@ -1,0 +1,188 @@
+{% extends "base.html" %}
+
+{% block title %}Diagnosis Results - AI Smart Healthcare Assistant{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto">
+    <div class="mb-8">
+        <h1 class="text-4xl font-bold text-gray-800 mb-2">Diagnosis Results</h1>
+        <p class="text-gray-600">AI-powered analysis of your symptoms</p>
+    </div>
+
+    <!-- Loading State -->
+    <div id="loading-state" class="text-center py-12">
+        <div class="inline-block animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-blue-600 mb-4"></div>
+        <p class="text-gray-600">Analyzing your symptoms...</p>
+    </div>
+
+    <!-- Results Container -->
+    <div id="results-container" class="hidden">
+        <!-- Symptoms Summary -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-4">Your Symptoms</h2>
+            <div id="symptoms-summary" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Disease Predictions -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Predicted Conditions</h2>
+            <div id="disease-predictions" class="space-y-4"></div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="bg-white rounded-xl shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Recommendations</h2>
+            <div id="recommendations" class="space-y-4"></div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="grid md:grid-cols-2 gap-4 mb-6">
+            <a href="/chat" class="bg-blue-600 text-white text-center py-4 rounded-lg font-semibold hover:bg-blue-700 transition">
+                Add More Symptoms
+            </a>
+            <a href="/schedule" class="bg-green-600 text-white text-center py-4 rounded-lg font-semibold hover:bg-green-700 transition">
+                Schedule Appointment
+            </a>
+        </div>
+    </div>
+
+    <!-- No Results State -->
+    <div id="no-results" class="hidden text-center py-12">
+        <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+        </svg>
+        <p class="text-gray-600 mb-4">No diagnosis results available yet.</p>
+        <a href="/chat" class="text-blue-600 hover:text-blue-800 font-semibold">Start a chat to get diagnosis</a>
+    </div>
+</div>
+
+<script>
+    // Load results on page load
+    document.addEventListener('DOMContentLoaded', function() {
+        loadResults();
+    });
+
+    async function loadResults() {
+        try {
+            // Get symptoms from session or try to predict
+            const response = await fetch('/api/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                }
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                displayResults(data);
+            } else {
+                showNoResults();
+            }
+        } catch (error) {
+            console.error('Error loading results:', error);
+            showNoResults();
+        }
+    }
+
+    function displayResults(data) {
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('no-results').classList.add('hidden');
+        document.getElementById('results-container').classList.remove('hidden');
+
+        // Display symptoms
+        const symptomsDiv = document.getElementById('symptoms-summary');
+        symptomsDiv.innerHTML = '';
+        if (data.symptoms && data.symptoms.length > 0) {
+            data.symptoms.forEach(symptom => {
+                const badge = document.createElement('span');
+                badge.className = 'bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium';
+                badge.textContent = symptom;
+                symptomsDiv.appendChild(badge);
+            });
+        }
+
+        // Display disease predictions
+        const predictionsDiv = document.getElementById('disease-predictions');
+        predictionsDiv.innerHTML = '';
+        if (data.diseases) {
+            const diseases = Object.entries(data.diseases).slice(0, 5); // Top 5
+            diseases.forEach(([disease, probability]) => {
+                const card = document.createElement('div');
+                card.className = 'border border-gray-200 rounded-lg p-4 hover:shadow-md transition';
+                
+                const percentage = (probability * 100).toFixed(1);
+                const barWidth = Math.min(percentage, 100);
+                
+                card.innerHTML = `
+                    <div class="flex justify-between items-center mb-2">
+                        <h3 class="text-lg font-semibold text-gray-800">${disease}</h3>
+                        <span class="text-blue-600 font-bold">${percentage}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gradient-to-r from-blue-500 to-green-500 h-3 rounded-full transition-all duration-500" style="width: ${barWidth}%"></div>
+                    </div>
+                `;
+                predictionsDiv.appendChild(card);
+            });
+        }
+
+        // Display recommendations
+        const recommendationsDiv = document.getElementById('recommendations');
+        recommendationsDiv.innerHTML = '';
+        if (data.recommendations) {
+            const rec = data.recommendations;
+            
+            // Urgency indicator
+            const urgencyColors = {
+                'high': 'bg-red-100 text-red-800 border-red-300',
+                'medium': 'bg-yellow-100 text-yellow-800 border-yellow-300',
+                'low': 'bg-green-100 text-green-800 border-green-300'
+            };
+            const urgencyColor = urgencyColors[rec.urgency] || urgencyColors['medium'];
+            
+            const urgencyCard = document.createElement('div');
+            urgencyCard.className = `border-2 ${urgencyColor} rounded-lg p-4 mb-4`;
+            urgencyCard.innerHTML = `
+                <div class="flex items-center space-x-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <p class="font-semibold">Urgency Level: ${rec.urgency.toUpperCase()}</p>
+                </div>
+            `;
+            recommendationsDiv.appendChild(urgencyCard);
+
+            // Suggestions
+            if (rec.suggestions && rec.suggestions.length > 0) {
+                const suggestionsCard = document.createElement('div');
+                suggestionsCard.className = 'bg-blue-50 rounded-lg p-4 mb-4';
+                suggestionsCard.innerHTML = '<h3 class="font-semibold text-gray-800 mb-2">Suggestions:</h3><ul class="list-disc list-inside space-y-1 text-gray-700">';
+                rec.suggestions.forEach(suggestion => {
+                    suggestionsCard.innerHTML += `<li>${suggestion}</li>`;
+                });
+                suggestionsCard.innerHTML += '</ul>';
+                recommendationsDiv.appendChild(suggestionsCard);
+            }
+
+            // Lifestyle changes
+            if (rec.lifestyle_changes && rec.lifestyle_changes.length > 0) {
+                const lifestyleCard = document.createElement('div');
+                lifestyleCard.className = 'bg-green-50 rounded-lg p-4';
+                lifestyleCard.innerHTML = '<h3 class="font-semibold text-gray-800 mb-2">Lifestyle Recommendations:</h3><ul class="list-disc list-inside space-y-1 text-gray-700">';
+                rec.lifestyle_changes.forEach(change => {
+                    lifestyleCard.innerHTML += `<li>${change}</li>`;
+                });
+                lifestyleCard.innerHTML += '</ul>';
+                recommendationsDiv.appendChild(lifestyleCard);
+            }
+        }
+    }
+
+    function showNoResults() {
+        document.getElementById('loading-state').classList.add('hidden');
+        document.getElementById('results-container').classList.add('hidden');
+        document.getElementById('no-results').classList.remove('hidden');
+    }
+</script>
+{% endblock %}
+

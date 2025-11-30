@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block title %}Chat - AI Smart Healthcare Assistant{% endblock %}
+
+{% block extra_head %}
+<style>
+    .chat-message {
+        animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+        from {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+        <!-- Chat Header -->
+        <div class="bg-gradient-to-r from-blue-600 to-green-600 text-white p-6">
+            <h2 class="text-2xl font-bold mb-2">AI Healthcare Chatbot</h2>
+            <p class="text-blue-100">Describe your symptoms and I'll help you understand what might be affecting you.</p>
+        </div>
+
+        <!-- Chat Messages Container -->
+        <div id="chat-messages" class="h-96 overflow-y-auto p-6 bg-gray-50 space-y-4">
+            <!-- Welcome Message -->
+            <div class="chat-message flex justify-start">
+                <div class="flex items-start space-x-3 max-w-xs md:max-w-md">
+                    <div class="bg-blue-100 rounded-full p-2">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                        </svg>
+                    </div>
+                    <div class="bg-blue-500 text-white rounded-2xl rounded-tl-none px-4 py-3 shadow-md">
+                        <p class="text-sm">Hello! I'm your AI Healthcare Assistant. Please describe your symptoms. For example, you might mention headache, fever, cough, or any pain you're experiencing.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Symptoms Collected -->
+        <div id="symptoms-collected" class="px-6 py-3 bg-blue-50 border-t border-blue-200 hidden">
+            <div class="flex items-center justify-between">
+                <div>
+                    <p class="text-sm font-semibold text-gray-700">Symptoms Collected:</p>
+                    <p id="symptoms-list" class="text-sm text-gray-600 mt-1"></p>
+                </div>
+                <button id="get-diagnosis-btn" class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-semibold hover:bg-green-700 transition hidden">
+                    Get Diagnosis
+                </button>
+            </div>
+        </div>
+
+        <!-- Input Area -->
+        <div class="p-6 bg-white border-t border-gray-200">
+            <div class="flex space-x-4">
+                <input 
+                    type="text" 
+                    id="user-input" 
+                    placeholder="Type your symptoms here..." 
+                    class="flex-1 border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                >
+                <button 
+                    onclick="sendMessage()" 
+                    id="send-btn"
+                    class="bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                    <svg class="w-5 h-5 inline-block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path>
+                    </svg>
+                </button>
+            </div>
+            <div class="mt-3 flex space-x-2">
+                <button onclick="resetChat()" class="text-sm text-gray-600 hover:text-gray-800">Reset Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="mt-6 grid md:grid-cols-2 gap-4">
+        <a href="/results" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition text-center">
+            <p class="font-semibold text-gray-800">View Diagnosis Results</p>
+        </a>
+        <a href="/schedule" class="bg-white rounded-lg shadow-md p-4 hover:shadow-lg transition text-center">
+            <p class="font-semibold text-gray-800">Schedule Appointment</p>
+        </a>
+    </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+{% endblock %}
+

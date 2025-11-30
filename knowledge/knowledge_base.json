@@ -1,0 +1,179 @@
+{
+  "symptoms": [
+    {
+      "name": "headache",
+      "aliases": ["head pain", "head ache", "migraine"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "fever",
+      "aliases": ["high temperature", "elevated temperature", "pyrexia"],
+      "severity_levels": ["low", "moderate", "high"]
+    },
+    {
+      "name": "cough",
+      "aliases": ["coughing", "persistent cough", "dry cough"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "fatigue",
+      "aliases": ["tiredness", "exhaustion", "weakness", "lethargy"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "nausea",
+      "aliases": ["feeling sick", "queasiness", "upset stomach"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "joint pain",
+      "aliases": ["arthralgia", "joint stiffness", "aching joints"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "chest pain",
+      "aliases": ["chest discomfort", "chest tightness", "heart pain"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "shortness of breath",
+      "aliases": ["dyspnea", "breathing difficulty", "labored breathing"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "dizziness",
+      "aliases": ["vertigo", "lightheadedness", "feeling faint"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "sore throat",
+      "aliases": ["throat pain", "throat irritation", "pharyngitis"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "runny nose",
+      "aliases": ["nasal discharge", "rhinorrhea", "stuffy nose"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "muscle pain",
+      "aliases": ["myalgia", "muscle ache", "body ache"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "abdominal pain",
+      "aliases": ["stomach pain", "belly ache", "abdominal discomfort"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "diarrhea",
+      "aliases": ["loose stools", "frequent bowel movements"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "vomiting",
+      "aliases": ["throwing up", "emesis", "nausea with vomiting"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "rash",
+      "aliases": ["skin rash", "skin irritation", "hives"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "chills",
+      "aliases": ["shivering", "feeling cold", "rigors"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "sweating",
+      "aliases": ["excessive sweating", "night sweats", "perspiration"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "loss of appetite",
+      "aliases": ["decreased appetite", "not hungry", "anorexia"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    },
+    {
+      "name": "general pain",
+      "aliases": ["body pain", "aching", "discomfort"],
+      "severity_levels": ["mild", "moderate", "severe"]
+    }
+  ],
+  "diseases": [
+    {
+      "name": "Common Cold",
+      "symptoms": ["cough", "sore throat", "runny nose", "fatigue", "headache"],
+      "severity": "mild",
+      "description": "Viral infection affecting the upper respiratory tract"
+    },
+    {
+      "name": "Influenza (Flu)",
+      "symptoms": ["fever", "cough", "fatigue", "muscle pain", "headache", "chills"],
+      "severity": "moderate",
+      "description": "Viral respiratory illness more severe than common cold"
+    },
+    {
+      "name": "Migraine",
+      "symptoms": ["headache", "nausea", "dizziness", "fatigue"],
+      "severity": "moderate",
+      "description": "Recurrent headache disorder often accompanied by nausea"
+    },
+    {
+      "name": "Pneumonia",
+      "symptoms": ["cough", "fever", "shortness of breath", "chest pain", "fatigue"],
+      "severity": "severe",
+      "description": "Infection that inflames air sacs in one or both lungs"
+    },
+    {
+      "name": "Bronchitis",
+      "symptoms": ["cough", "fatigue", "shortness of breath", "chest pain"],
+      "severity": "moderate",
+      "description": "Inflammation of the lining of bronchial tubes"
+    },
+    {
+      "name": "Gastroenteritis",
+      "symptoms": ["nausea", "vomiting", "diarrhea", "abdominal pain", "fever"],
+      "severity": "moderate",
+      "description": "Inflammation of the stomach and intestines"
+    },
+    {
+      "name": "Arthritis",
+      "symptoms": ["joint pain", "fatigue", "muscle pain"],
+      "severity": "moderate",
+      "description": "Inflammation of one or more joints"
+    },
+    {
+      "name": "Asthma",
+      "symptoms": ["shortness of breath", "cough", "chest pain"],
+      "severity": "moderate",
+      "description": "Chronic condition affecting airways in the lungs"
+    },
+    {
+      "name": "COVID-19",
+      "symptoms": ["fever", "cough", "fatigue", "shortness of breath", "loss of appetite", "muscle pain"],
+      "severity": "moderate",
+      "description": "Respiratory illness caused by coronavirus"
+    },
+    {
+      "name": "Sinusitis",
+      "symptoms": ["headache", "runny nose", "facial pain", "fatigue"],
+      "severity": "moderate",
+      "description": "Inflammation of the sinuses"
+    },
+    {
+      "name": "Allergic Reaction",
+      "symptoms": ["rash", "shortness of breath", "runny nose", "sore throat"],
+      "severity": "mild",
+      "description": "Immune system response to allergens"
+    },
+    {
+      "name": "Anxiety Disorder",
+      "symptoms": ["shortness of breath", "dizziness", "fatigue", "chest pain"],
+      "severity": "moderate",
+      "description": "Mental health condition causing excessive worry"
+    }
+  ]
+}
+

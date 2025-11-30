@@ -1,0 +1,38 @@
+symptom1,symptom2,symptom3,symptom4,symptom5,disease
+headache,fever,cough,fatigue,muscle pain,Influenza (Flu)
+cough,sore throat,runny nose,fatigue,headache,Common Cold
+headache,nausea,dizziness,fatigue,,Migraine
+cough,fever,shortness of breath,chest pain,fatigue,Pneumonia
+cough,fatigue,shortness of breath,chest pain,,Bronchitis
+nausea,vomiting,diarrhea,abdominal pain,fever,Gastroenteritis
+joint pain,fatigue,muscle pain,,,Arthritis
+shortness of breath,cough,chest pain,,,Asthma
+fever,cough,fatigue,shortness of breath,loss of appetite,COVID-19
+headache,runny nose,fatigue,,,Sinusitis
+rash,shortness of breath,runny nose,sore throat,,Allergic Reaction
+shortness of breath,dizziness,fatigue,chest pain,,Anxiety Disorder
+fever,headache,muscle pain,fatigue,cough,Influenza (Flu)
+cough,runny nose,sore throat,,,Common Cold
+headache,nausea,fatigue,,,Migraine
+cough,fever,chest pain,shortness of breath,,Pneumonia
+cough,shortness of breath,chest pain,,,Bronchitis
+nausea,diarrhea,abdominal pain,fever,,Gastroenteritis
+joint pain,muscle pain,fatigue,,,Arthritis
+shortness of breath,cough,,,Asthma
+fever,cough,shortness of breath,fatigue,muscle pain,COVID-19
+headache,runny nose,,,Sinusitis
+rash,runny nose,shortness of breath,,,Allergic Reaction
+dizziness,shortness of breath,chest pain,fatigue,,Anxiety Disorder
+fever,cough,headache,muscle pain,fatigue,Influenza (Flu)
+sore throat,cough,runny nose,fatigue,,Common Cold
+headache,dizziness,nausea,,,Migraine
+fever,cough,chest pain,shortness of breath,fatigue,Pneumonia
+cough,fatigue,chest pain,,,Bronchitis
+vomiting,diarrhea,abdominal pain,nausea,fever,Gastroenteritis
+joint pain,fatigue,,,Arthritis
+cough,shortness of breath,chest pain,,,Asthma
+fever,shortness of breath,cough,fatigue,loss of appetite,COVID-19
+headache,runny nose,fatigue,,,Sinusitis
+rash,shortness of breath,,,Allergic Reaction
+shortness of breath,dizziness,chest pain,,,Anxiety Disorder
+
